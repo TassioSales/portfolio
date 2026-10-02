@@ -20,7 +20,8 @@ const principles = [
 ];
 
 const experience = [
-  ["BRQ Digital Solutions", "Analista de BI Pleno · Cientista de Dados · Programador Python", "nov/2023 – atual"],
+  ["Bio Mundo (ASM Master Franqueadora)", "Analista de TI", "nov/2025 – atual"],
+  ["BRQ Digital Solutions", "Analista de BI Pleno · Cientista de Dados · Programador Python", "nov/2023 – jun/2024"],
   ["K2 Partners", "Analista de Desenvolvimento de Sistemas · Cientista de Dados", "jan/2023 – set/2023"],
   ["iBlue Consulting", "Analista de Desenvolvimento de Sistemas", "abr/2021 – dez/2022"],
   ["Procuradoria-Geral da Fazenda Nacional", "Estágio em Ciência de Dados", "fev/2019 – abr/2021"],
@@ -106,7 +107,7 @@ function App() {
         <div>
           <h2 className="font-display text-4xl font-extrabold tracking-tight">Sobre</h2>
           <p className="mt-5 text-[16px] leading-relaxed text-ink-2">
-            Trabalho com dados e automação desde 2019: integro sistemas, automatizo processos com Python, otimizo SQL e entrego APIs e painéis que as pessoas usam. Minha formação é em Ciência de Dados e Inteligência Artificial e em Big Data, pelo IESB.
+            Trabalho com dados e automação desde 2019, em ambientes públicos e privados. Hoje, na Bio Mundo, integro o ERP com o e-commerce, mantenho o Data Warehouse e automatizo a operação com Python e SQL. Sou formado em Big Data e Inteligência Analítica e em Ciência de Dados e Inteligência Artificial, pelo IESB.
           </p>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-2">
             Estes projetos são o outro lado: em vez de usar um banco, uma fila ou um editor colaborativo, construí um de cada, em Go e TypeScript, para saber o que acontece por dentro quando algo dá errado em produção.
