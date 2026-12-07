@@ -7,6 +7,7 @@ import {
   Briefcase,
   Check,
   Code2,
+  Command,
   Copy,
   Cpu,
   Database,
@@ -16,19 +17,24 @@ import {
   Globe,
   GraduationCap,
   Layers,
+  Link2,
   Mail,
   MessageCircle,
+  Moon,
   Play,
   Search,
   Shield,
   Sparkles,
+  Sun,
   Terminal,
   UserRound,
+  X,
 } from "lucide-react";
-import { StrictMode, useMemo, useState } from "react";
+import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Art } from "./Art";
 import { AuroraCanvas } from "./AuroraCanvas";
+import { CommandPalette } from "./CommandPalette";
 import {
   catalogItems,
   educationList,
@@ -37,12 +43,15 @@ import {
   links,
   stackGroups,
   type CatalogCategory,
+  type CatalogItem,
   type Lang,
 } from "./data";
 import "./index.css";
 import { projects as systemsProjects, repo as systemRepo, totals as systemsTotals, type Project as SystemProject } from "./projects";
 
 type TrajectoryTab = "story" | "experience" | "education" | "stack" | "opensource" | "today";
+
+const PORTFOLIO_URL = "https://tassiosales.github.io/portfolio/";
 
 const copy = {
   pt: {
@@ -66,20 +75,30 @@ const copy = {
         { k: "EM PRODUÇÃO", v: "APIs no RapidAPI · 9 Apify Actors · 7 AI Skills · 3 Kits Gumroad" },
         { k: "IMPACTO MEDIDO", v: "7+ anos em Dados/TI · 130+ PRs Open Source · 260 testes do zero" },
       ],
+      kpis: [
+        { v: "7+", l: "Anos em Dados & TI" },
+        { v: "31", l: "Projetos documentados" },
+        { v: "130+", l: "PRs Open Source" },
+        { v: String(systemsTotals.tests), l: "Testes do zero" },
+        { v: "9", l: "Apify Actors no ar" },
+        { v: "7", l: "AI Skills na Agensi" },
+      ],
     },
     showcase: {
       eyebrow: "ECOSSISTEMA EM PRODUÇÃO",
       title: "Produtos, APIs & Agentes no Ar",
-      subtitle: "Soluções reais publicadas em marketplaces globais e rodando 24/7 — não apenas protótipos de estudo.",
+      subtitle: "Soluções reais publicadas em marketplaces globais e rodando 24/7 — clique nos itens à esquerda ou teste o /health ao vivo.",
       openLive: "Abrir no ar",
       viewCode: "Ver código",
       testLive: "Testar /health ao vivo",
       testing: "Consultando Vercel...",
+      copyCode: "Copiar",
+      copiedCode: "Copiado!",
     },
     catalog: {
       eyebrow: "PORTFÓLIO COMPLETO",
       title: "Todos os Principais Projetos",
-      subtitle: "Filtre por área ou pesquise por tecnologia (FastAPI, DuckDB, Go, Rust, Nuclei, Power BI, CRDT...).",
+      subtitle: "Filtre por área, pesquise por tecnologia ou pressione Ctrl+K para navegar instantaneamente.",
       searchPlaceholder: "Buscar por projeto ou stack...",
       tabs: [
         { id: "all" as CatalogCategory, label: "Todos" },
@@ -92,6 +111,7 @@ const copy = {
       runLabel: "Como rodar",
       codeLabel: "Código",
       liveLabel: "Abrir",
+      detailsLabel: "Detalhes",
       empty: "Nenhum projeto encontrado para esse filtro.",
     },
     trajectory: {
@@ -112,6 +132,8 @@ const copy = {
       subtitle: "Aberto para oportunidades como Analista/Engenheiro de Dados, BI, Python/Backend ou projetos sob demanda de automação, APIs e IA.",
       copyEmail: "Copiar e-mail",
       copied: "E-mail copiado!",
+      copyLink: "Copiar link do portfólio",
+      copiedLink: "Link copiado!",
       whatsapp: "Chamar no WhatsApp",
       footer: "Tássio Sales · Brasília, DF · Remoto Brasil & Global · React, TypeScript & Tailwind",
     },
@@ -137,20 +159,30 @@ const copy = {
         { k: "LIVE IN MARKETPLACES", v: "RapidAPI Hub · 9 Apify Actors · 7 AI Skills · 3 Gumroad Kits" },
         { k: "PROVEN IMPACT", v: "7+ yrs Data/IT · 130+ Open Source PRs · 260 from-scratch tests" },
       ],
+      kpis: [
+        { v: "7+", l: "Years in Data & IT" },
+        { v: "31", l: "Documented projects" },
+        { v: "130+", l: "Open Source PRs" },
+        { v: String(systemsTotals.tests), l: "From-scratch tests" },
+        { v: "9", l: "Live Apify Actors" },
+        { v: "7", l: "Agensi AI Skills" },
+      ],
     },
     showcase: {
       eyebrow: "LIVE PRODUCTION ECOSYSTEM",
       title: "Live Products, APIs & AI Agents",
-      subtitle: "Real software shipped to global marketplaces and running 24/7 — not just classroom demos.",
+      subtitle: "Real software shipped to global marketplaces and running 24/7 — pick any item or ping /health live.",
       openLive: "Open Live",
       viewCode: "Source Code",
       testLive: "Ping live /health",
       testing: "Pinging Vercel...",
+      copyCode: "Copy",
+      copiedCode: "Copied!",
     },
     catalog: {
       eyebrow: "FULL PORTFOLIO",
       title: "All Flagship Projects",
-      subtitle: "Filter by domain or search by technology (FastAPI, DuckDB, Go, Rust, Nuclei, Power BI, CRDT...).",
+      subtitle: "Filter by domain, search by tech stack, or press Ctrl+K to jump anywhere instantly.",
       searchPlaceholder: "Search project or stack...",
       tabs: [
         { id: "all" as CatalogCategory, label: "All" },
@@ -163,6 +195,7 @@ const copy = {
       runLabel: "How to run",
       codeLabel: "Code",
       liveLabel: "Live",
+      detailsLabel: "Details",
       empty: "No projects match that filter.",
     },
     trajectory: {
@@ -183,6 +216,8 @@ const copy = {
       subtitle: "Open to Data / BI / Python / Backend roles or custom automation, API, and AI agent engineering projects.",
       copyEmail: "Copy email",
       copied: "Email copied!",
+      copyLink: "Copy portfolio link",
+      copiedLink: "Link copied!",
       whatsapp: "WhatsApp Direct",
       footer: "Tássio Sales · Brasília, Brazil · Remote · React, TypeScript & Tailwind",
     },
@@ -191,15 +226,44 @@ const copy = {
 
 function App() {
   const [lang, setLang] = useState<Lang>("pt");
+  const [light, setLight] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<CatalogItem | null>(null);
   const [activeShowcaseId, setActiveShowcaseId] = useState(featuredShowcase[0]!.id);
   const [category, setCategory] = useState<CatalogCategory>("all");
   const [query, setQuery] = useState("");
   const [trajTab, setTrajTab] = useState<TrajectoryTab>("experience");
-  const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPortfolio, setCopiedPortfolio] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
   const [healthState, setHealthState] = useState<{ status: "idle" | "loading" | "ok" | "err"; text: string }>({
     status: "idle",
     text: "",
   });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (light) {
+      root.classList.add("light");
+      root.classList.remove("dark");
+    } else {
+      root.classList.remove("light");
+      root.classList.add("dark");
+    }
+  }, [light]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      } else if (e.key === "Escape" && selectedItem) {
+        setSelectedItem(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedItem]);
 
   const t = copy[lang];
   const activeShowcase = featuredShowcase.find((x) => x.id === activeShowcaseId) ?? featuredShowcase[0]!;
@@ -207,10 +271,30 @@ function App() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(links.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2600);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2600);
     } catch {
       window.location.href = `mailto:${links.email}`;
+    }
+  };
+
+  const handleCopyPortfolio = async () => {
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO_URL);
+      setCopiedPortfolio(true);
+      setTimeout(() => setCopiedPortfolio(false), 2600);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const handleCopySnippet = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      /* ignore */
     }
   };
 
@@ -265,11 +349,11 @@ function App() {
 
   return (
     <div className="relative min-h-screen text-ink">
-      <AuroraCanvas />
+      {!light && <AuroraCanvas />}
 
       {/* STICKY EDITORIAL NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/75 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-bg/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
           <a href="#topo" className="group flex items-center gap-3">
             <span className="relative grid size-9 place-items-center rounded-full border border-gold/50 bg-bg2/90">
               <svg viewBox="0 0 32 32" className="size-5 text-gold transition-transform duration-500 group-hover:rotate-90" fill="none">
@@ -280,25 +364,45 @@ function App() {
             <span className="font-serif text-lg font-semibold tracking-tight text-ink">Tássio Sales</span>
           </a>
 
-          <nav className="flex items-center gap-1 sm:gap-2">
-            <a href="#destaques" className="hidden rounded-lg px-3 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
+          <nav className="flex items-center gap-1 sm:gap-1.5">
+            <a href="#destaques" className="hidden rounded-lg px-2.5 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
               {t.nav.showcase}
             </a>
-            <a href="#projetos" className="hidden rounded-lg px-3 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
+            <a href="#projetos" className="hidden rounded-lg px-2.5 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
               {t.nav.catalog}
             </a>
-            <a href="#trajetoria" className="hidden rounded-lg px-3 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
+            <a href="#trajetoria" className="hidden rounded-lg px-2.5 py-1.5 text-sm text-mute transition-colors hover:text-gold2 md:inline-block">
               {t.nav.trajectory}
             </a>
-            <a href="#contato" className="hidden rounded-lg px-3 py-1.5 text-sm text-mute transition-colors hover:text-gold2 sm:inline-block">
+            <a href="#contato" className="hidden rounded-lg px-2.5 py-1.5 text-sm text-mute transition-colors hover:text-gold2 sm:inline-block">
               {t.nav.contact}
             </a>
 
             <button
               type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+              title="Ctrl+K"
+              className="btn-ghost ml-1 hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-xs sm:inline-flex"
+            >
+              <Command className="size-3.5 text-gold" />
+              <span>K</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLight((v) => !v)}
+              aria-label="Toggle theme"
+              className="btn-ghost inline-flex items-center justify-center rounded-lg p-1.5"
+            >
+              {light ? <Moon className="size-4 text-gold" /> : <Sun className="size-4 text-gold" />}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setLang(lang === "pt" ? "en" : "pt")}
               aria-label="Toggle language"
-              className="btn-ghost ml-1 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-xs font-medium"
+              className="btn-ghost inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-xs font-medium"
             >
               <Globe className="size-3.5 text-gold" />
               {lang.toUpperCase()}
@@ -308,9 +412,9 @@ function App() {
               href={links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold sm:text-sm"
+              className="btn-gold inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm"
             >
-              <FileText className="size-3.5 text-gold" />
+              <FileText className="size-3.5" />
               {t.nav.cv}
             </a>
           </nav>
@@ -346,7 +450,7 @@ function App() {
                 {t.hero.lead}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#destaques"
                   className="btn-gold inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold"
@@ -402,20 +506,18 @@ function App() {
             {/* RIGHT GEOMETRIC FRAMED PORTRAIT */}
             <div className="rise relative mx-auto flex w-full max-w-[360px] items-center justify-center lg:max-w-[400px]">
               <div className="relative aspect-square w-full">
-                {/* Outer Rotating Dashed Gold Ring */}
                 <svg
                   viewBox="0 0 400 400"
                   className="spin-slow pointer-events-none absolute inset-0 h-full w-full"
                   fill="none"
                   aria-hidden="true"
                 >
-                  <circle cx="200" cy="200" r="186" stroke="#c9a45c" strokeOpacity="0.28" strokeWidth="1" strokeDasharray="4 8" />
-                  <circle cx="200" cy="200" r="168" stroke="#e3c98f" strokeOpacity="0.16" strokeWidth="1" />
-                  <circle cx="200" cy="14" r="3.5" fill="#e3c98f" />
+                  <circle cx="200" cy="200" r="186" stroke="#c9a45c" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="4 8" />
+                  <circle cx="200" cy="200" r="168" stroke="#c9a45c" strokeOpacity="0.18" strokeWidth="1" />
+                  <circle cx="200" cy="14" r="3.5" fill="#c9a45c" />
                   <circle cx="386" cy="200" r="2.5" fill="#5ae63c" />
                 </svg>
 
-                {/* Inner Counter-Rotating Geometric Triangle */}
                 <svg
                   viewBox="0 0 400 400"
                   className="spin-slow-reverse pointer-events-none absolute inset-0 h-full w-full"
@@ -425,12 +527,11 @@ function App() {
                   <polygon
                     points="200,28 349,286 51,286"
                     stroke="#c9a45c"
-                    strokeOpacity="0.22"
+                    strokeOpacity="0.24"
                     strokeWidth="1"
                   />
                 </svg>
 
-                {/* Portrait Circle */}
                 <div className="absolute inset-[13%] overflow-hidden rounded-full border border-gold/45 bg-bg2 shadow-[0_0_60px_rgba(201,164,92,0.16)]">
                   <img
                     src="./avatar.png"
@@ -439,7 +540,6 @@ function App() {
                   />
                 </div>
 
-                {/* Floating Telemetry Pill */}
                 <div className="glass-strong absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1.5 font-mono text-[11px] text-gold2 shadow-xl">
                   130+ PRs · {systemsTotals.tests} Testes · 9 Actors · 7 AI Skills
                 </div>
@@ -456,6 +556,16 @@ function App() {
               </div>
             ))}
           </div>
+
+          {/* 6-KPI IMPACT STRIP */}
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {t.hero.kpis.map((k) => (
+              <div key={k.l} className="glass rounded-xl px-4 py-3 text-center">
+                <dd className="font-display text-2xl leading-none font-bold text-gold2">{k.v}</dd>
+                <dt className="mt-1.5 text-[11.5px] leading-tight text-mute">{k.l}</dt>
+              </div>
+            ))}
+          </dl>
 
           <div className="mt-6 flex justify-center">
             <a
@@ -477,7 +587,6 @@ function App() {
           </div>
 
           <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr]">
-            {/* Left Interactive List */}
             <div className="flex flex-col gap-2">
               {featuredShowcase.map((item, idx) => {
                 const active = item.id === activeShowcase.id;
@@ -488,6 +597,7 @@ function App() {
                     onClick={() => {
                       setActiveShowcaseId(item.id);
                       setHealthState({ status: "idle", text: "" });
+                      setCopiedCode(false);
                     }}
                     className={clsx(
                       "group flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all duration-300",
@@ -516,34 +626,41 @@ function App() {
               })}
             </div>
 
-            {/* Right macOS Frosted Preview Card */}
             <div key={activeShowcase.id} className="glass rise overflow-hidden rounded-2xl shadow-2xl">
-              {/* macOS Window Top Bar */}
-              <div className="flex items-center justify-between border-b border-line bg-bg/80 px-4 py-3">
+              <div className="flex items-center justify-between border-b border-line bg-bg2/90 px-4 py-3">
                 <div className="flex items-center gap-1.5">
                   <span className="size-2.5 rounded-full bg-[#ff5f56]/80" />
                   <span className="size-2.5 rounded-full bg-[#ffbd2e]/80" />
                   <span className="size-2.5 rounded-full bg-[#27c93f]/80" />
                 </div>
                 <span className="truncate px-3 font-mono text-[11px] text-mute">{activeShowcase.urlLabel}</span>
-                <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-gold2">
-                  LIVE
-                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopySnippet(activeShowcase.codePreview)}
+                    className="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 font-mono text-[10px] text-mute hover:border-gold/50 hover:text-gold2"
+                  >
+                    {copiedCode ? <Check className="size-3 text-pulse" /> : <Copy className="size-3" />}
+                    {copiedCode ? t.showcase.copiedCode : t.showcase.copyCode}
+                  </button>
+                  <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-gold2">
+                    LIVE
+                  </span>
+                </div>
               </div>
 
-              {/* Terminal / Live Preview Area */}
-              <div className="relative border-b border-line bg-[#080706] p-5">
-                <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-ink/90 sm:text-[13px]">
+              <div className="term-surface relative border-b border-line p-5">
+                <pre className="overflow-x-auto font-mono text-xs leading-relaxed sm:text-[13px]">
                   <code>{activeShowcase.codePreview}</code>
                 </pre>
 
                 {activeShowcase.liveHealthUrl && (
-                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line/70 pt-3.5">
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3.5">
                     <button
                       type="button"
                       onClick={() => handlePingHealth(activeShowcase.liveHealthUrl!)}
                       disabled={healthState.status === "loading"}
-                      className="btn-ghost inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-xs"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-gold/60"
                     >
                       <Play className="size-3.5 text-pulse" />
                       {healthState.status === "loading" ? t.showcase.testing : t.showcase.testLive}
@@ -552,7 +669,7 @@ function App() {
                       <span
                         className={clsx(
                           "font-mono text-[11px]",
-                          healthState.status === "ok" ? "text-pulse" : "text-gold2"
+                          healthState.status === "ok" ? "text-pulse" : "text-[#e3c98f]"
                         )}
                       >
                         {healthState.text}
@@ -562,14 +679,13 @@ function App() {
                 )}
               </div>
 
-              {/* Card Body */}
               <div className="p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <div>
                     <h3 className="font-serif text-2xl font-semibold text-ink">{activeShowcase.title}</h3>
                     <p className="mt-1 text-sm text-gold2/90">{activeShowcase.subtitle[lang]}</p>
                   </div>
-                  <div className="rounded-xl border border-gold/30 bg-gold/8 px-3.5 py-2 text-right">
+                  <div className="rounded-xl border border-gold/30 bg-gold/10 px-3.5 py-2 text-right">
                     <div className="font-display text-2xl leading-none font-bold text-gold2">
                       {activeShowcase.metric.value}
                     </div>
@@ -640,7 +756,6 @@ function App() {
             </div>
           </div>
 
-          {/* Filter Tabs */}
           <div className="mt-7 flex flex-wrap gap-2" role="tablist">
             {t.catalog.tabs.map((tab) => {
               const active = category === tab.id;
@@ -668,7 +783,6 @@ function App() {
             <div className="glass mt-10 rounded-2xl p-10 text-center text-sm text-mute">{t.catalog.empty}</div>
           )}
 
-          {/* Products, Data/AI & Open Source Grid */}
           {filteredCatalog.length > 0 && (
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {filteredCatalog.map((item) => (
@@ -701,36 +815,44 @@ function App() {
                     ))}
                   </div>
 
-                  <div className="mt-auto flex items-center gap-3 pt-5">
-                    {item.liveUrl && (
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold2 hover:underline"
-                      >
-                        <ExternalLink className="size-3.5" />
-                        {t.catalog.liveLabel}
-                      </a>
-                    )}
-                    {item.codeUrl && (
-                      <a
-                        href={item.codeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-mute hover:text-ink"
-                      >
-                        <GitBranch className="size-3.5" />
-                        {t.catalog.codeLabel}
-                      </a>
-                    )}
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                    <div className="flex items-center gap-3">
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold2 hover:underline"
+                        >
+                          <ExternalLink className="size-3.5" />
+                          {t.catalog.liveLabel}
+                        </a>
+                      )}
+                      {item.codeUrl && (
+                        <a
+                          href={item.codeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-mute hover:text-ink"
+                        >
+                          <GitBranch className="size-3.5" />
+                          {t.catalog.codeLabel}
+                        </a>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedItem(item)}
+                      className="font-mono text-[11px] text-mute transition-colors hover:text-gold2"
+                    >
+                      {t.catalog.detailsLabel} →
+                    </button>
                   </div>
                 </article>
               ))}
             </div>
           )}
 
-          {/* 10 SYSTEMS BUILT FROM SCRATCH (WITH CUSTOM SVG ART) */}
           {filteredSystems.length > 0 && (
             <div className="mt-12">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line/70 pb-4">
@@ -760,7 +882,6 @@ function App() {
           </div>
 
           <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.72fr_1.28fr]">
-            {/* Left Vertical Studio Tab Selector */}
             <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
               {t.trajectory.tabs.map((tab, i) => {
                 const active = trajTab === tab.id;
@@ -785,7 +906,6 @@ function App() {
               })}
             </div>
 
-            {/* Right Fixed-Height Frosted Glass Viewer */}
             <div key={trajTab} className="glass rise min-h-[380px] rounded-2xl p-6 sm:p-8">
               {trajTab === "story" && (
                 <div className="space-y-4">
@@ -954,7 +1074,7 @@ function App() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base text-mute">{t.contact.subtitle}</p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={links.resume}
                 target="_blank"
@@ -970,8 +1090,17 @@ function App() {
                 onClick={handleCopyEmail}
                 className="btn-ghost inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold"
               >
-                {copied ? <Check className="size-4 text-pulse" /> : <Copy className="size-4 text-gold" />}
-                {copied ? t.contact.copied : t.contact.copyEmail}
+                {copiedEmail ? <Check className="size-4 text-pulse" /> : <Copy className="size-4 text-gold" />}
+                {copiedEmail ? t.contact.copied : t.contact.copyEmail}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyPortfolio}
+                className="btn-ghost inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold"
+              >
+                {copiedPortfolio ? <Check className="size-4 text-pulse" /> : <Link2 className="size-4 text-gold" />}
+                {copiedPortfolio ? t.contact.copiedLink : t.contact.copyLink}
               </button>
 
               <a
@@ -1018,6 +1147,90 @@ function App() {
           <span>© {new Date().getFullYear()}</span>
         </div>
       </footer>
+
+      {/* COMMAND PALETTE (Ctrl+K) */}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        lang={lang}
+        onToggleLang={() => setLang(lang === "pt" ? "en" : "pt")}
+        light={light}
+        onToggleTheme={() => setLight((v) => !v)}
+        onCopyEmail={handleCopyEmail}
+        onCopyPortfolio={handleCopyPortfolio}
+      />
+
+      {/* PROJECT DETAIL MODAL */}
+      {selectedItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 px-4 backdrop-blur-sm"
+          onClick={() => setSelectedItem(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="glass-strong rise w-full max-w-lg rounded-2xl p-6 shadow-2xl sm:p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="font-mono text-xs font-medium text-gold">{selectedItem.tag[lang]}</span>
+                <h3 className="mt-1 font-serif text-2xl font-semibold text-ink">{selectedItem.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                aria-label="Close details"
+                className="rounded-lg p-1.5 text-mute hover:text-ink"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            {selectedItem.metric && (
+              <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-gold/10 px-3 py-1.5 font-mono text-xs text-gold2">
+                <Sparkles className="size-3.5" />
+                {selectedItem.metric}
+              </div>
+            )}
+
+            <p className="mt-4 text-sm leading-relaxed text-ink/90">{selectedItem.summary[lang]}</p>
+
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {selectedItem.stack.map((s) => (
+                <span key={s} className="rounded border border-line bg-bg/70 px-2.5 py-1 font-mono text-xs text-mute">
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
+              {selectedItem.liveUrl && (
+                <a
+                  href={selectedItem.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold sm:text-sm"
+                >
+                  <ExternalLink className="size-3.5" />
+                  {t.showcase.openLive}
+                </a>
+              )}
+              {selectedItem.codeUrl && (
+                <a
+                  href={selectedItem.codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold sm:text-sm"
+                >
+                  <GitBranch className="size-3.5 text-gold" />
+                  {t.showcase.viewCode}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1087,7 +1300,7 @@ function SystemCard({ project: p, runLabel, codeLabel }: { project: SystemProjec
         </div>
 
         {open && (
-          <pre className="rise mt-3 overflow-x-auto rounded-lg border border-line bg-bg p-3 font-mono text-[11.5px] leading-relaxed text-gold2">
+          <pre className="term-surface rise mt-3 overflow-x-auto rounded-lg border border-line p-3 font-mono text-[11.5px] leading-relaxed text-[#e3c98f]">
             {`git clone ${systemRepo(p)}.git\ncd ${p.slug}\n${p.run}\n# http://127.0.0.1:${p.port}`}
           </pre>
         )}
