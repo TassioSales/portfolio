@@ -512,7 +512,7 @@ export const experienceList = [
   {
     company: "Bio Mundo (ASM Master Franqueadora)",
     role: { pt: "Analista de TI · Dados, ERP & Automação", en: "IT Analyst · Data, ERP & Automation" },
-    period: { pt: "Nov/2025 – Atual", en: "Nov 2025 – Present" },
+    period: { pt: "Nov/2025 – Out/2026", en: "Nov 2025 – Oct 2026" },
     location: "Brasília, DF",
     highlights: {
       pt: [
