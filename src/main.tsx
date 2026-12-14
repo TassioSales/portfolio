@@ -14,13 +14,18 @@ import {
   Sun,
   UserRound,
 } from "lucide-react";
-import { StrictMode, useEffect, useMemo, useState } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initPrivacyAnalytics } from "./analytics";
-import { ApiStatusWidget } from "./ApiStatusWidget";
-import { ContactSection } from "./ContactSection";
 import portfolioData from "./data/portfolio.json";
 import "./index.css";
+
+const ApiStatusWidget = lazy(() =>
+  import("./ApiStatusWidget").then((m) => ({ default: m.ApiStatusWidget }))
+);
+const ContactSection = lazy(() =>
+  import("./ContactSection").then((m) => ({ default: m.ContactSection }))
+);
 
 type ProjectItem = (typeof portfolioData.projects)[number];
 
@@ -202,7 +207,7 @@ function App() {
                 alt="Foto de perfil de Tássio Sales, Analista de Dados Pleno"
                 width={200}
                 height={200}
-                decoding="async"
+                fetchPriority="high"
                 className="size-40 rounded-2xl border-2 border-line bg-surface object-cover sm:size-48"
               />
             </div>
@@ -340,7 +345,9 @@ function App() {
           )}
 
           {/* LIVE API HEALTH-CHECK WIDGET (DIFFERENTIAL IN PRODUCTION) */}
-          <ApiStatusWidget apis={liveApis} />
+          <Suspense fallback={<div className="mt-10 h-36 rounded-xl border border-line bg-surface p-5" />}>
+            <ApiStatusWidget apis={liveApis} />
+          </Suspense>
         </section>
 
         {/* 5. EXPERIÊNCIA PROFISSIONAL */}
@@ -438,13 +445,15 @@ function App() {
         </section>
 
         {/* 7. CONTATO */}
-        <ContactSection
-          email={profile.email}
-          phoneDisplay={profile.phoneDisplay}
-          whatsappUrl={profile.whatsappUrl}
-          linkedinUrl={profile.linkedinUrl}
-          githubUrl={profile.githubUrl}
-        />
+        <Suspense fallback={<section id="contato" className="min-h-64 border-t border-line py-14" />}>
+          <ContactSection
+            email={profile.email}
+            phoneDisplay={profile.phoneDisplay}
+            whatsappUrl={profile.whatsappUrl}
+            linkedinUrl={profile.linkedinUrl}
+            githubUrl={profile.githubUrl}
+          />
+        </Suspense>
       </main>
 
       <footer className="border-t border-line bg-surface py-6">

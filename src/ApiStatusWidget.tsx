@@ -108,7 +108,16 @@ export function ApiStatusWidget({ apis }: { apis: LiveApi[] }) {
   );
 
   useEffect(() => {
-    void runChecks(false);
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === "function") {
+      const id = win.requestIdleCallback(() => void runChecks(false), { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => void runChecks(false), 600);
+    return () => window.clearTimeout(timer);
   }, [runChecks]);
 
   return (
