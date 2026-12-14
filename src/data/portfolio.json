@@ -1,0 +1,399 @@
+{
+  "profile": {
+    "name": "Tássio Sales",
+    "fullName": "Tássio Lucian de Jesus Sales",
+    "role": "Analista de Dados Pleno",
+    "roleStack": "Python · SQL · Power BI · SAS",
+    "location": "Brasília, DF · Remoto ou Híbrido · CLT",
+    "headline": "Transformo bases complexas e rotinas manuais em pipelines confiáveis, modelagem dimensional e painéis de decisão para áreas técnicas e de negócio.",
+    "about": [
+      "Atuo desde 2019 com análise, engenharia de dados, Business Intelligence e automação em ambientes públicos (PGFN) e privados (iBlue Consulting, K2 Partners, BRQ Digital Solutions e Bio Mundo).",
+      "No dia a dia construo rotinas de ETL/ELT em Python e SQL, mantenho estruturas de Data Warehouse em star schema, desenvolvo painéis executivos no Power BI e opero fluxos de decisão em tempo real com SAS (RTDM, ID e Guide).",
+      "Como diferencial técnico além do escopo tradicional de BI, desenvolvo e mantenho APIs REST em FastAPI, coletores automatizados de dados públicos e contribuições em projetos de código aberto."
+    ],
+    "email": "tassiolucian.ljs@gmail.com",
+    "phoneDisplay": "(61) 98297-0840",
+    "whatsappUrl": "https://wa.me/5561982970840?text=Ol%C3%A1%20T%C3%A1ssio!%20Vi%20seu%20portf%C3%B3lio%20de%20Analista%20de%20Dados%20e%20gostaria%20de%20conversar.",
+    "linkedinUrl": "https://www.linkedin.com/in/tassio-sales-141826386/",
+    "githubUrl": "https://github.com/TassioSales",
+    "resumeUrl": "https://drive.google.com/file/d/1JOJjjO7Ljk6V0f5MXuPBSX4qeMnIipHB/view?usp=sharing",
+    "portfolioUrl": "https://tassiosales.github.io/portfolio/",
+    "analyticsGoatCounterCode": ""
+  },
+  "stack": [
+    {
+      "group": "Análise de Dados & BI (Core)",
+      "items": [
+        "Python (Pandas, Polars, NumPy)",
+        "SQL (PostgreSQL, SQL Server, Oracle, DuckDB)",
+        "Power BI (DAX, Power Query, Star Schema)",
+        "SAS (Guide, RTDM, ID, SAS SQL)",
+        "Data Warehousing & ETL/ELT",
+        "Análise Exploratória & Estatística"
+      ]
+    },
+    {
+      "group": "Automação, Engenharia & Infra",
+      "items": [
+        "Integração ERP ↔ E-commerce",
+        "Automação de Relatórios & Processos",
+        "Git, GitHub & GitHub Actions (CI/CD)",
+        "Docker & Linux / Windows Server",
+        "Streamlit (Data Apps)",
+        "Scrum & Metodologias Ágeis"
+      ]
+    },
+    {
+      "group": "Diferenciais (APIs, Sistemas & IA)",
+      "items": [
+        "FastAPI & APIs REST (OpenAPI 3.0)",
+        "Web Scraping & Coleta de Dados Abertos",
+        "Pytest & Testes Automatizados",
+        "Go & TypeScript",
+        "Integração com LLMs & MCP"
+      ]
+    }
+  ],
+  "liveApis": [
+    {
+      "id": "brazil-data-hub",
+      "name": "Brazil Data Hub API",
+      "purpose": "Dados públicos brasileiros (CNPJ, BCB SELIC/IPCA/PTAX, IBGE, FIPE e PNCP)",
+      "healthUrl": "https://brazil-data-hub-api.vercel.app/health",
+      "docsUrl": "https://brazil-data-hub-api.vercel.app/docs",
+      "hubUrl": "https://rapidapi.com/TassioSales-L3Mb6RmjY/api/brazil-data-hub",
+      "repoUrl": "https://github.com/TassioSales/brazil-data-hub-api"
+    },
+    {
+      "id": "crypto-defi-hub",
+      "name": "Crypto & DeFi Hub API",
+      "purpose": "Indicadores de mercado, TVL por rede (DeFiLlama) e telemetria RPC",
+      "healthUrl": "https://crypto-defi-hub-api.vercel.app/health",
+      "docsUrl": "https://crypto-defi-hub-api.vercel.app/docs",
+      "repoUrl": "https://github.com/TassioSales/crypto-defi-hub-api"
+    },
+    {
+      "id": "domain-dns-intel",
+      "name": "Domain, DNS & SSL Intel API",
+      "purpose": "Auditoria técnica de DNS (SPF/DMARC), RDAP WHOIS, TLS e cabeçalhos HTTP",
+      "healthUrl": "https://domain-dns-intel-api.vercel.app/health",
+      "docsUrl": "https://domain-dns-intel-api.vercel.app/docs",
+      "repoUrl": "https://github.com/TassioSales/domain-dns-intel-api"
+    }
+  ],
+  "projects": [
+    {
+      "id": "gastos-publicos-analytics",
+      "featured": true,
+      "area": "Dados & BI",
+      "title": "Gastos Públicos Analytics (DW & Detecção de Anomalias)",
+      "problem": "Dados abertos de despesas parlamentares são pulverizados em arquivos brutos, dificultando cruzamentos históricos por fornecedor, partido e categoria.",
+      "solution": "Pipeline ETL em Python com modelagem dimensional (Star Schema) em DuckDB, camada de consulta analítica em FastAPI e verificações estatísticas (Lei de Benford e IQR).",
+      "result": "Modelo dimensional Star Schema completo e auditável no repositório, com ingestão via API de dados abertos e suíte de testes automatizados.",
+      "stack": ["Python", "DuckDB", "SQL", "Pandas", "Star Schema", "FastAPI"],
+      "repoUrl": "https://github.com/TassioSales/gastos-publicos-analytics"
+    },
+    {
+      "id": "conciliador-bancario",
+      "featured": true,
+      "area": "Dados & BI",
+      "title": "Conciliador Bancário Automatizado",
+      "problem": "Conciliar manualmente extratos bancários com o contas a receber gera retrabalho diário e risco de baixa incorreta em lançamentos com datas ou valores divergentes.",
+      "solution": "Motor em Python e Polars que aplica 7 regras determinísticas em cascata e envia automaticamente para revisão humana qualquer lançamento sem evidência suficiente.",
+      "result": "Validado por 80 testes automatizados no repositório, separando conciliações exatas de casos ambíguos com painel de conferência em Streamlit.",
+      "stack": ["Python", "Polars", "SQLite", "Streamlit", "Pytest"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/conciliador_bancario"
+    },
+    {
+      "id": "analise-combustiveis-anp",
+      "featured": true,
+      "area": "Dados & BI",
+      "title": "Data Lake & Painel de Preços de Combustíveis (ANP)",
+      "problem": "Séries históricas da ANP possuem milhões de registros em CSVs heterogêneos que travam planilhas tradicionais na análise regional de preços.",
+      "solution": "Coleta automatizada, padronização e gravação colunar em Parquet/DuckDB usando Polars, acompanhada de painel analítico e série temporal.",
+      "result": "Consultas analíticas por município, bandeira e combustível servidas sobre armazenamento Parquet/DuckDB com código reproduzível.",
+      "stack": ["Python", "Polars", "DuckDB", "Parquet", "SQL", "Next.js"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/analise_de_combustiveis"
+    },
+    {
+      "id": "panorama-br",
+      "featured": true,
+      "area": "Dados & BI",
+      "title": "Panorama BR — Indicadores Macroeconômicos",
+      "problem": "Acompanhar SELIC, IPCA, câmbio e índices de mercado exige consultar múltiplas fontes do Banco Central e portais financeiros manualmente.",
+      "solution": "Pipeline automatizado de extração das séries oficiais do SGS/Banco Central e cotações, consolidando indicadores históricos em painel único.",
+      "result": "Coleta recorrente sem intervenção manual das séries oficiais do BCB integrada a interface web de acompanhamento.",
+      "stack": ["Python", "Banco Central SGS", "REST APIs", "Go", "Next.js"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/panorama_br"
+    },
+    {
+      "id": "plano-postgres-explain",
+      "featured": true,
+      "area": "SQL & Bancos",
+      "title": "Plano — Diagnóstico de EXPLAIN PostgreSQL",
+      "problem": "Identificar o nó exato que degrada uma query SQL complexa em planos EXPLAIN extensos do PostgreSQL consome tempo e gera índices desnecessários.",
+      "solution": "Leitor de planos EXPLAIN (texto e JSON) que calcula o tempo próprio de cada nó, aponta gargalos sem falsos positivos sob LIMIT e testa índices dentro de transação revertida (ROLLBACK).",
+      "result": "25 testes automatizados validados sobre 9 planos reais de execução do PostgreSQL.",
+      "stack": ["PostgreSQL", "SQL Tuning", "TypeScript", "Go", "React"],
+      "repoUrl": "https://github.com/TassioSales/plano"
+    },
+    {
+      "id": "brazil-data-hub-api",
+      "featured": true,
+      "area": "APIs & Automação",
+      "title": "Brazil Data Hub API (Diferencial em Produção)",
+      "problem": "Sistemas de BI e ERPs precisam consumir dados públicos brasileiros (CNPJ, BCB, IBGE, FIPE e licitações PNCP) espalhados em portais com formatos distintos.",
+      "solution": "API REST unificada em FastAPI com cache em memória por TTL, contratos tipados em Pydantic, especificação OpenAPI 3.0 e deploy serverless.",
+      "result": "11 endpoints em produção na Vercel e publicados no RapidAPI Hub com documentação Swagger interativa.",
+      "stack": ["Python", "FastAPI", "OpenAPI 3.0", "Pytest", "Vercel"],
+      "demoUrl": "https://brazil-data-hub-api.vercel.app/docs",
+      "repoUrl": "https://github.com/TassioSales/brazil-data-hub-api"
+    },
+    {
+      "id": "enem-insights",
+      "featured": false,
+      "area": "Dados & BI",
+      "title": "ENEM Insights — Análise Socioeconômica & Modelagem",
+      "problem": "Microdados educacionais exigem limpeza pesada antes de cruzar variáveis socioeconômicas, rede escolar e desempenho por região.",
+      "solution": "Análise exploratória estruturada em Python com visualizações interativas no Streamlit e modelo preditivo com scikit-learn.",
+      "result": "Painel interativo completo com filtros demográficos e pipeline de preparação documentado.",
+      "stack": ["Python", "Pandas", "scikit-learn", "Streamlit"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/enem_insights"
+    },
+    {
+      "id": "wealthmap-analytics",
+      "featured": false,
+      "area": "Dados & BI",
+      "title": "WealthMap Analytics — Risco & Correlação de Carteira",
+      "problem": "Investidores e analistas precisam consolidar volatilidade, índice de Sharpe e matriz de correlação entre ativos em uma visão única.",
+      "solution": "Backend analítico em Python/FastAPI com cálculos estatísticos de risco, retorno e projeção acoplado a painel web.",
+      "result": "Cálculo automatizado de Sharpe, volatilidade histórica e matriz de correlação com API documentada.",
+      "stack": ["Python", "FastAPI", "scikit-learn", "Next.js"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/wealthmap_analytics"
+    },
+    {
+      "id": "radar-pncp",
+      "featured": false,
+      "area": "APIs & Automação",
+      "title": "Radar PNCP — Monitoramento de Licitações Públicas",
+      "problem": "Acompanhar diariamente novos editais e dispensas de TI/Dados no Portal Nacional de Contratações Públicas (PNCP) de forma manual é inviável.",
+      "solution": "Coletor automatizado em Python que consulta a API oficial do PNCP, filtra oportunidades por palavras-chave e envia alertas estruturados.",
+      "result": "Publicado também como Actor na Apify Store para extração estruturada em JSON/CSV.",
+      "stack": ["Python", "FastAPI", "SQLite", "REST API", "Telegram"],
+      "demoUrl": "https://apify.com/interconnected_ability/apify-pncp-actor",
+      "repoUrl": "https://github.com/TassioSales/apify-pncp-actor"
+    },
+    {
+      "id": "pricetrack-ai",
+      "featured": false,
+      "area": "Dados & BI",
+      "title": "PriceTrack AI — Monitoramento de Preços em E-commerce",
+      "problem": "Variações frequentes de preço no varejo online dificultam acompanhar histórico e momento ideal de compra ou precificação.",
+      "solution": "Aplicação em Python, SQLAlchemy e Streamlit com histórico persistido e resumo analítico assistido por LLM.",
+      "result": "Aplicação publicada e acessível online no Streamlit Community Cloud.",
+      "stack": ["Python", "Streamlit", "SQLAlchemy", "SQL"],
+      "demoUrl": "https://pricetrack-ai.streamlit.app",
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/pricetrack-ai"
+    },
+    {
+      "id": "apify-data-actors",
+      "featured": false,
+      "area": "APIs & Automação",
+      "title": "Coletores de Dados Públicos na Apify Store",
+      "problem": "Equipes de dados frequentemente reescrevem do zero extratores para IBGE, Banco Central, CNPJ/FIPE e vagas remotas.",
+      "solution": "Conjunto de extratores padronizados em Python empacotados em contêineres Docker com schema JSON validado.",
+      "result": "9 Actors públicos listados no perfil oficial da Apify Store.",
+      "stack": ["Python", "Apify SDK", "Docker", "JSON Schema"],
+      "demoUrl": "https://apify.com/interconnected_ability",
+      "repoUrl": "https://github.com/TassioSales"
+    },
+    {
+      "id": "razao-ledger",
+      "featured": false,
+      "area": "SQL & Bancos",
+      "title": "Razão — Livro Contábil de Partidas Dobradas em PostgreSQL",
+      "problem": "Sistemas financeiros não podem permitir saldo inconsistente nem perda de rastreabilidade sob alta concorrência de escritas.",
+      "solution": "Motor de partidas dobradas em Go e PostgreSQL (pgx) com commit em grupo, idempotência e histórico encadeado por hash.",
+      "result": "18 testes automatizados verificando invariantes contábeis, reservas em duas fases e detecção de adulteração.",
+      "stack": ["PostgreSQL", "SQL", "Go", "React"],
+      "repoUrl": "https://github.com/TassioSales/razao"
+    },
+    {
+      "id": "fila-postgres",
+      "featured": false,
+      "area": "SQL & Bancos",
+      "title": "Fila — Processamento de Jobs sobre PostgreSQL",
+      "problem": "Introduzir brokers externos apenas para filas transacionais adiciona complexidade operacional e risco de dessincronia com o banco relacional.",
+      "solution": "Fila transacional sobre PostgreSQL usando SELECT ... FOR UPDATE SKIP LOCKED, heartbeat de workers, retentativas com backoff e chaves únicas.",
+      "result": "12 testes automatizados cobrindo queda de worker, reentrega segura e descarte de resultado atrasado.",
+      "stack": ["PostgreSQL", "SQL", "Go", "React"],
+      "repoUrl": "https://github.com/TassioSales/fila"
+    },
+    {
+      "id": "mcp-sentinel",
+      "featured": false,
+      "area": "Sistemas & Open Source",
+      "title": "MCP Sentinel — Proxy de Auditoria e Redação de PII",
+      "problem": "Agentes de IA conectados a ferramentas locais podem vazar dados sensíveis (CPF, chaves, tokens) ou executar comandos fora de política.",
+      "solution": "Gateway em Python/FastAPI que inspeciona chamadas MCP, aplica regras de bloqueio e mascara PII/segredos antes do registro.",
+      "result": "Código aberto com suíte Pytest cobrindo sanitização de credenciais e bloqueio de comandos proibidos.",
+      "stack": ["Python", "FastAPI", "Pydantic", "Pytest"],
+      "repoUrl": "https://github.com/TassioSales/mcp-sentinel"
+    },
+    {
+      "id": "open-source-contributions",
+      "featured": false,
+      "area": "Sistemas & Open Source",
+      "title": "Contribuições em Projetos Open Source (cal.com, ProjectDiscovery, Omi)",
+      "problem": "Bugs de concorrência, regressões de fuso horário/telefone e falhas de segurança afetam repositórios usados em produção global.",
+      "solution": "Correções pontuais acompanhadas de testes unitários em Python, Go, Rust e TypeScript submetidas via Pull Request.",
+      "result": "16 PRs documentados no monorepo cal.com (153 casos de teste), além de PRs aceitos em BasedHardware/omi e ProjectDiscovery.",
+      "stack": ["Python", "TypeScript", "Go", "Pytest", "Vitest"],
+      "repoUrl": "https://github.com/TassioSales/MeuPortfolio/tree/main/contribuicoes_open_source"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Bio Mundo (ASM Master Franqueadora)",
+      "role": "Analista de TI (Dados, Data Warehouse & Integração)",
+      "period": "11/2025 – 10/2026",
+      "location": "Brasília, DF",
+      "bullets": [
+        "Manutenção do Data Warehouse corporativo, centralizando dados operacionais das unidades franqueadas.",
+        "Criação e sustentação de consultas SQL e scripts Python para automação de rotinas e apoio à tomada de decisão.",
+        "Construção de relatórios e dashboards de BI para acompanhamento dos indicadores da rede.",
+        "Integração de dados críticos entre o ERP e a plataforma de e-commerce, além de administração de VPN e servidores locais/nuvem."
+      ]
+    },
+    {
+      "company": "BRQ Digital Solutions",
+      "role": "Analista de BI Pleno · Cientista de Dados · Programador Python",
+      "period": "11/2023 – 06/2024",
+      "location": "São Paulo, SP (Remoto)",
+      "bullets": [
+        "Desenvolvimento de automações em Python para integração de múltiplas fontes de dados, reduzindo em 20% o tempo de processamento.",
+        "Modelagem e análises preditivas com SAS ID para apoiar previsões operacionais e alocação de recursos.",
+        "Automatização de consultas SQL e rotinas de extração, acelerando em 25% a geração de relatórios críticos."
+      ]
+    },
+    {
+      "company": "K2 Partners",
+      "role": "Analista de Desenvolvimento de Sistemas · Cientista de Dados",
+      "period": "01/2023 – 09/2023",
+      "location": "São Paulo, SP (Remoto)",
+      "bullets": [
+        "Modelagem de processos de coleta, limpeza e tratamento de dados utilizando Python e SQL.",
+        "Implementação de fluxos de decisão e resposta em tempo real com SAS RTDM para estratégias de marketing e vendas.",
+        "Automação de tarefas operacionais repetitivas em Python, aumentando em 25% a produtividade da equipe."
+      ]
+    },
+    {
+      "company": "iBlue Consulting",
+      "role": "Analista de Desenvolvimento de Sistemas",
+      "period": "04/2021 – 12/2022",
+      "location": "Rio de Janeiro, RJ (Remoto)",
+      "bullets": [
+        "Desenvolvimento de soluções de processamento e análise em tempo real com Python, reduzindo em 30% o tempo de entrega de análises críticas.",
+        "Criação e manutenção de rotinas de integração de dados utilizadas pela liderança.",
+        "Automatização de consultas SQL e construção de dashboards dinâmicos em Power BI para monitoramento de KPIs."
+      ]
+    },
+    {
+      "company": "Procuradoria-Geral da Fazenda Nacional (PGFN)",
+      "role": "Estagiário em Ciência de Dados",
+      "period": "02/2019 – 04/2021",
+      "location": "Brasília, DF",
+      "bullets": [
+        "Desenvolvimento de notebooks em Python para automação da coleta, limpeza e padronização de dados.",
+        "Apoio na construção de modelos analíticos para identificação de padrões históricos e suporte gerencial.",
+        "Automação de relatórios recorrentes, reduzindo retrabalho manual da equipe."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "course": "Tecnólogo em Big Data e Inteligência Analítica",
+      "institution": "IESB – Centro Universitário de Brasília",
+      "period": "03/2023 – 07/2026",
+      "status": "Concluído (Diploma registrado no MEC)",
+      "completed": true,
+      "details": "Projeto integrador em Python com modelagem dimensional Star Schema e consumo de API de dados abertos para análise de gastos públicos."
+    },
+    {
+      "course": "Bacharelado em Ciência de Dados e Inteligência Artificial",
+      "institution": "IESB – Centro Universitário de Brasília",
+      "period": "08/2019 – 12/2023",
+      "status": "Não concluído (disciplinas cursadas)",
+      "completed": false,
+      "details": "Formação de base cursada em estatística, matemática aplicada, SQL, Python, análise exploratória e Machine Learning."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "SAS Programming 1: Essentials",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2021",
+      "url": "https://www.credly.com/badges/b3072135-7f75-4ced-a84b-327c5631f0c8"
+    },
+    {
+      "title": "SAS Programming 2: Data Manipulation Techniques",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2021",
+      "url": "https://www.credly.com/badges/a2fe2dc3-fc22-4567-bbed-6218dc585204"
+    },
+    {
+      "title": "SAS SQL 1: Essentials",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2021",
+      "url": "https://www.credly.com/badges/3aca1b7a-305a-49a5-be1d-1808884211bf"
+    },
+    {
+      "title": "SAS Programming 3: Advanced Techniques",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2022",
+      "url": "https://www.credly.com/badges/9211d2b7-466d-4b04-9186-eed0a2abd40e"
+    },
+    {
+      "title": "SAS Real-Time Decision Manager: Creating Resources for Inbound Campaigns",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2022",
+      "url": "https://www.credly.com/badges/99b3ca69-f666-4e70-a333-bff4134c7c40"
+    },
+    {
+      "title": "Managing and Using the SAS Customer Intelligence Common Data Model",
+      "issuer": "SAS Institute (Credly)",
+      "year": "2022",
+      "url": "https://www.credly.com/badges/4f13c253-1e28-425f-88c3-6f0b52224576"
+    },
+    {
+      "title": "Trilha Python para Data Science (90h)",
+      "issuer": "Alura",
+      "year": "2021",
+      "url": "https://cursos.alura.com.br/degree/certificate/8617429f-ca44-4a9d-88f0-6abf41b1f773"
+    },
+    {
+      "title": "Trilha Python com Orientação a Objetos (100h)",
+      "issuer": "Alura",
+      "year": "2021",
+      "url": "https://cursos.alura.com.br/degree/certificate/9c72567e-d784-482b-a512-8978b9e770c8"
+    },
+    {
+      "title": "Trilha Python (90h)",
+      "issuer": "Alura",
+      "year": "2021",
+      "url": "https://cursos.alura.com.br/degree/certificate/2dcb855a-6ca3-43cf-b233-689a222a5d8e"
+    },
+    {
+      "title": "Scrum: Agilidade em seu Projeto (10h)",
+      "issuer": "Alura",
+      "year": "2021",
+      "url": "https://cursos.alura.com.br/certificate/ee3d30ce-acd9-4325-8cc3-e9ebb7fde33d"
+    },
+    {
+      "title": "Git e GitHub: Controle e Compartilhe seu Código (6h)",
+      "issuer": "Alura",
+      "year": "2021",
+      "url": "https://cursos.alura.com.br/certificate/70f6db72-137a-44b8-92c6-adfb65a8bdee"
+    }
+  ]
+}
