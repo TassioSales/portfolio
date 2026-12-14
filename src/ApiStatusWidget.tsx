@@ -120,14 +120,31 @@ export function ApiStatusWidget({ apis }: { apis: LiveApi[] }) {
     return () => window.clearTimeout(timer);
   }, [runChecks]);
 
+  const onlineCount = Object.values(statuses).filter((s) => s.state === "online").length;
+  const checkedCount = Object.values(statuses).filter((s) => s.state !== "checking").length;
+
   return (
-    <div className="mt-10 rounded-xl border border-line bg-surface p-5">
+    <div className="mt-12 rounded-2xl border border-line bg-surface/95 p-5 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Activity className="size-4 text-accent" aria-hidden="true" />
-          <h3 className="font-display text-base font-bold text-ink">
-            Status ao vivo das APIs públicas (health-check com cache de 5 min)
-          </h3>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex size-8 items-center justify-center rounded-lg bg-accent/12 text-accent">
+            <Activity className="size-4" aria-hidden="true" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-display text-base font-bold text-ink">
+                APIs públicas em produção (monitoramento ao vivo)
+              </h3>
+              {checkedCount === apis.length && (
+                <span className="rounded-full bg-ok/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ok">
+                  {onlineCount}/{apis.length} online
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-mute">
+              Probe público <code className="font-mono">GET /health</code> na Vercel com cache de 5 min e zero chaves no cliente.
+            </p>
+          </div>
         </div>
 
         <button
@@ -141,11 +158,7 @@ export function ApiStatusWidget({ apis }: { apis: LiveApi[] }) {
         </button>
       </div>
 
-      <p className="mt-1 text-xs text-mute">
-        Verificação pública via <code className="font-mono">GET /health</code> na Vercel, sem chaves no cliente.
-      </p>
-
-      <div className="mt-4 grid gap-3 md:grid-cols-3" aria-live="polite">
+      <div className="mt-5 grid gap-3.5 md:grid-cols-3" aria-live="polite">
         {apis.map((api) => {
           const rec = statuses[api.id] ?? { state: "checking", checkedAt: 0 };
           return (

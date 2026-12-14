@@ -18,21 +18,25 @@
   --color-accent-ink: var(--c-accent-ink);
   --color-ok: var(--c-ok);
   --color-warn: var(--c-warn);
+  --color-purple: var(--c-purple);
 }
 
 /* WCAG AA verified tokens (>= 7:1 body contrast, >= 4.8:1 muted & accent contrast) */
 :root {
   color-scheme: dark;
-  --c-bg: #0d1117;
-  --c-surface: #151b23;
-  --c-surface-2: #1c2430;
+  --c-bg: #0b0f17;
+  --c-surface: #121824;
+  --c-surface-2: #192232;
   --c-ink: #f0f4f8;
-  --c-mute: #b2becd;
-  --c-line: #2b3645;
+  --c-mute: #b4c0cf;
+  --c-line: #283447;
   --c-accent: #58a6ff;
   --c-accent-ink: #081018;
   --c-ok: #3fb950;
   --c-warn: #e3b341;
+  --c-purple: #a78bfa;
+  --c-grid: rgba(148, 163, 184, 0.06);
+  --c-glow: rgba(88, 166, 255, 0.12);
 }
 
 html.light {
@@ -47,6 +51,9 @@ html.light {
   --c-accent-ink: #ffffff;
   --c-ok: #15803d;
   --c-warn: #a16207;
+  --c-purple: #6d28d9;
+  --c-grid: rgba(15, 23, 42, 0.045);
+  --c-glow: rgba(11, 87, 208, 0.08);
 }
 
 html {
@@ -55,7 +62,11 @@ html {
 }
 
 body {
-  background: var(--c-bg);
+  background-color: var(--c-bg);
+  background-image:
+    radial-gradient(ellipse 75% 420px at 50% -60px, var(--c-glow), transparent 70%),
+    radial-gradient(var(--c-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
   color: var(--c-ink);
   font-family: var(--font-sans);
   font-size: 16px;
