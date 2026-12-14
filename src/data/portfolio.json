@@ -70,6 +70,7 @@
       "purpose": "Indicadores de mercado, TVL por rede (DeFiLlama) e telemetria RPC",
       "healthUrl": "https://crypto-defi-hub-api.vercel.app/health",
       "docsUrl": "https://crypto-defi-hub-api.vercel.app/docs",
+      "hubUrl": "https://rapidapi.com/TassioSales-L3Mb6RmjY/api/crypto-defi-hub-api",
       "repoUrl": "https://github.com/TassioSales/crypto-defi-hub-api"
     },
     {
@@ -78,6 +79,7 @@
       "purpose": "Auditoria técnica de DNS (SPF/DMARC), RDAP WHOIS, TLS e cabeçalhos HTTP",
       "healthUrl": "https://domain-dns-intel-api.vercel.app/health",
       "docsUrl": "https://domain-dns-intel-api.vercel.app/docs",
+      "hubUrl": "https://rapidapi.com/TassioSales-L3Mb6RmjY/api/domain-dns-ssl-intel-api",
       "repoUrl": "https://github.com/TassioSales/domain-dns-intel-api"
     }
   ],

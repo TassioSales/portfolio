@@ -201,6 +201,17 @@ export function ApiStatusWidget({ apis }: { apis: LiveApi[] }) {
                   <ExternalLink className="size-3" aria-hidden="true" />
                   Swagger /docs
                 </a>
+                {api.hubUrl && (
+                  <a
+                    href={api.hubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-ok hover:underline"
+                  >
+                    <ExternalLink className="size-3" aria-hidden="true" />
+                    RapidAPI Hub
+                  </a>
+                )}
                 <a
                   href={api.repoUrl}
                   target="_blank"
