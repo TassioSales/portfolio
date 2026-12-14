@@ -87,8 +87,8 @@ for (const u of urls) {
 if (checkRemote) {
   console.log(`Checking ${urls.size} external URLs...`);
   for (const u of urls) {
-    // Skip LinkedIn / WhatsApp bot-walled endpoints in automated CI HEAD probes
-    if (/linkedin\.com|wa\.me|credly\.com/i.test(u)) continue;
+    // Skip bot-walled / datacenter-tarpitted third-party portals in automated CI probes
+    if (/linkedin\.com|wa\.me|credly\.com|rapidapi\.com/i.test(u)) continue;
     try {
       const res = await fetch(u, {
         method: "GET",
