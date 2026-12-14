@@ -81,6 +81,15 @@
       "docsUrl": "https://domain-dns-intel-api.vercel.app/docs",
       "hubUrl": "https://rapidapi.com/TassioSales-L3Mb6RmjY/api/domain-dns-ssl-intel-api",
       "repoUrl": "https://github.com/TassioSales/domain-dns-intel-api"
+    },
+    {
+      "id": "tech-jobs-trends",
+      "name": "Tech Trends & Remote Jobs API",
+      "purpose": "Tendências dev em tempo real (Hacker News, Dev.to, GitHub Radar) e vagas tech remotas",
+      "healthUrl": "https://tech-jobs-trends-api.vercel.app/health",
+      "docsUrl": "https://tech-jobs-trends-api.vercel.app/docs",
+      "hubUrl": "https://rapidapi.com/TassioSales-L3Mb6RmjY/api/tech-trends-remote-jobs-api",
+      "repoUrl": "https://github.com/TassioSales/tech-jobs-trends-api"
     }
   ],
   "projects": [

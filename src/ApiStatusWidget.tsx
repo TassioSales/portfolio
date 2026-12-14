@@ -158,7 +158,7 @@ export function ApiStatusWidget({ apis }: { apis: LiveApi[] }) {
         </button>
       </div>
 
-      <div className="mt-5 grid gap-3.5 md:grid-cols-3" aria-live="polite">
+      <div className="mt-5 grid gap-3.5 md:grid-cols-2" aria-live="polite">
         {apis.map((api) => {
           const rec = statuses[api.id] ?? { state: "checking", checkedAt: 0 };
           return (
