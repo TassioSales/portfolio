@@ -1,0 +1,22 @@
+# Tássio Sales — Analista de Dados Pleno
+
+> Portfólio técnico de Tássio Lucian de Jesus Sales (Brasília, DF · Remoto/CLT).
+> Foco: Python, SQL, Power BI, SAS, Data Warehouse (Star Schema) e APIs FastAPI.
+
+## Páginas e Contatos Principais
+- Portfólio: https://tassiosales.github.io/portfolio/
+- Destaques: https://tassiosales.github.io/portfolio/#destaques
+- GitHub: https://github.com/TassioSales
+- LinkedIn: https://www.linkedin.com/in/tassio-sales-141826386/
+
+## Projetos em Destaque
+- Gastos Públicos Analytics (Python, DuckDB Star Schema, Benford, FastAPI): https://github.com/TassioSales/gastos-publicos-analytics
+- Conciliador Bancário Automatizado (Polars, SQLite, Streamlit, 80 testes): https://github.com/TassioSales/MeuPortfolio/tree/main/conciliador_bancario
+- Data Lake Combustíveis ANP (Polars, DuckDB, Parquet): https://github.com/TassioSales/MeuPortfolio/tree/main/analise_de_combustiveis
+- Panorama BR Banco Central (Python, BCB SGS, Next.js): https://github.com/TassioSales/MeuPortfolio/tree/main/panorama_br
+- Plano PostgreSQL EXPLAIN Analyzer (25 testes): https://github.com/TassioSales/plano
+- Brazil Data Hub API (FastAPI, 11 endpoints): https://brazil-data-hub-api.vercel.app/docs
+
+## Formação Verificada
+- Tecnólogo em Big Data e Inteligência Analítica (IESB): Concluído (03/2023 – 07/2026)
+- Bacharelado em Ciência de Dados e IA (IESB): Não concluído (08/2019 – 12/2023)
