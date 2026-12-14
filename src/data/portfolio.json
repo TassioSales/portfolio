@@ -202,7 +202,7 @@
       "title": "Coletores de Dados Públicos na Apify Store",
       "problem": "Equipes de dados frequentemente reescrevem do zero extratores para IBGE, Banco Central, CNPJ/FIPE e vagas remotas.",
       "solution": "Conjunto de extratores padronizados em Python empacotados em contêineres Docker com schema JSON validado.",
-      "result": "9 Actors públicos listados no perfil oficial da Apify Store.",
+      "result": "10 Actors públicos listados no perfil oficial da Apify Store.",
       "stack": ["Python", "Apify SDK", "Docker", "JSON Schema"],
       "demoUrl": "https://apify.com/interconnected_ability",
       "repoUrl": "https://github.com/TassioSales"
