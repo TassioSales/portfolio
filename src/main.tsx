@@ -51,8 +51,8 @@ const AREA_META: Record<
     Icon: Database,
   },
   "APIs & Automação": {
-    topBar: "border-t-purple",
-    pill: "bg-purple/12 text-purple",
+    topBar: "border-t-cyan",
+    pill: "bg-cyan/12 text-cyan",
     Icon: Server,
   },
   "Sistemas & Open Source": {
@@ -274,7 +274,7 @@ function App() {
                 width={200}
                 height={200}
                 fetchPriority="high"
-                className="size-40 rounded-2xl border-2 border-line bg-surface object-cover shadow-md sm:size-48"
+                className="size-40 rounded-2xl border-2 border-accent/60 bg-surface object-cover shadow-lg sm:size-48"
               />
             </div>
           </div>
